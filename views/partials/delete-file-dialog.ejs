@@ -1,9 +1,11 @@
-<button data-open-modal="#deletefile-dialog">Delete</button>
+<button class="btn" data-open-modal="#deletefile-dialog">Delete</button>
 
 <dialog class="modal" id="deletefile-dialog">
     Confirm Delete?
-    <form class="" action="/files/<%= file.id %>/delete" method="POST">
-        <button>Yes</button>
-        <button type="button" data-close-modal>No</button>
+    <form class="modal__form" action="/files/<%= file.id %>/delete" method="POST">
+        <div class="modal__actions">
+            <button class="btn" type="submit">Yes</button>
+            <button class="btn" type="button" data-close-modal>No</button>
+        </div>
     </form>
 </dialog>

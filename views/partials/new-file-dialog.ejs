@@ -1,4 +1,4 @@
-<button data-open-modal="#newfile-dialog">New File</button>
+<button class="btn" data-open-modal="#newfile-dialog">New File</button>
 
 <dialog class="modal" id="newfile-dialog">
   <form
@@ -9,11 +9,11 @@
   >
     <label>
       Choose file to upload
-      <input type="file" name="file" required />
+      <input class="btn" type="file" name="file" required />
     </label>
     <div class="modal__actions">
-      <button type="submit">Upload</button>
-      <button type="button" data-close-modal>Close</button>
+      <button class="btn" type="submit">Upload</button>
+      <button class="btn" type="button" data-close-modal>Close</button>
     </div>
   </form>
 </dialog>

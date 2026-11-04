@@ -16,6 +16,11 @@ body {
   line-height: 1.5;
   /* 5. Improve text rendering */
   -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 
 /* 6. Improve media defaults */
@@ -60,14 +65,79 @@ h6 {
   text-wrap: balance;
 }
 
+:root {
+  --bg-dark: #0b091b;
+  --bg: #0f0d26;
+  --bg-light: #12102d;
+  --text: hsl(219, 32%, 78%);
+  --text-muted: hsl(219, 32%, 82%);
+  --highlight: #3c3498;
+  --border: #2d2772;
+  --primary: hsl(177, 90%, 77%);
+}
+
+a {
+  color: var(--primary);
+}
+
+.btn {
+  background: hsla(244, 48%, 12%, 1);
+
+  background: linear-gradient(
+    360deg,
+    hsla(244, 48%, 12%, 1) 0%,
+    hsla(243, 47%, 20%, 1) 100%
+  );
+
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  transition: color 0.2s ease-in-out, border 0.3s ease-in;
+}
+
+.btn:hover {
+  cursor: pointer;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.error {
+  color: #db2763;
+}
+
+.btn:disabled {
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  opacity: 0.65;
+  cursor: wait;
+}
+
 /* Header */
-header {
+.header {
   display: flex;
   padding: 8px 16px;
   align-items: center;
   justify-content: space-between;
-  background-color: #f2f2f2;
-  border-bottom: 1px solid #cccccc;
+  background-color: var(--bg-dark);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__log-out,
+.header__title-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.25s ease-in;
+}
+
+.header__log-out:hover,
+.header__title-link:hover {
+  color: var(--primary);
+}
+
+.header__title-link {
+  color: var(--text);
 }
 
 /* Forms */
@@ -75,12 +145,30 @@ header {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  min-height: 80vh;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  width: min(300px, 90%);
+}
+
+.form input,
+.modal__form input {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+}
+
+.form input:focus-visible,
+.modal__form input:focus-visible {
+  outline: 2px solid var(--primary);
 }
 
 label {
@@ -94,10 +182,11 @@ label {
 }
 
 .dashboard {
+  margin-block: 8px;
   padding: 8px 16px;
   display: grid;
   grid-template-columns: 1fr 4fr;
-  gap: 4px;
+  gap: 1rem;
   align-items: start;
 }
 
@@ -105,18 +194,28 @@ label {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
 }
 
 .dashboard__content {
-  border: 1px solid #cccccc;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.dashboard__content a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.dashboard__content a:hover {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 .file-list__item,
 .folder-list__item {
-  border-bottom: 1px solid #cccccc;
+  border-bottom: 1px solid var(--border);
   padding: 8px;
+  border-radius: 4px;
 }
 
 .file-list__item:last-child {
@@ -129,7 +228,7 @@ label {
 
 .folder-list__item:hover,
 .file-list__item:hover {
-  background-color: #f2f2f2;
+  background-color: var(--bg-light);
 }
 
 /* File Info section */
@@ -139,22 +238,38 @@ label {
 
 /* dialog styles */
 dialog {
-  border: none;
-  min-width: 300px;
-  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px,
-    rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px,
-    rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  min-width: 400px;
+  /* background-color: var(--bg-light); */
+  background: hsla(244, 48%, 12%, 1);
+
+  background: linear-gradient(
+    360deg,
+    hsla(244, 48%, 12%, 1) 0%,
+    hsla(243, 47%, 20%, 1) 100%
+  );
+  color: var(--text);
+  padding: 1.5rem;
+}
+
+dialog::backdrop {
+  backdrop-filter: blur(2px);
 }
 
 .modal__form {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .modal__actions {
   display: flex;
-  gap: 4px;
+  gap: 8px;
+}
+
+.modal__form .btn {
+  background: var(--bg-light);
 }
 
 #delete-dialog label {
