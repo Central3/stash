@@ -31,7 +31,10 @@ export async function signUp(req, res) {
 }
 
 export function renderLogin(req, res) {
-  res.render("login");
+  const sessionMessages = req.session.messages || [];
+  req.session.messages = [];
+
+  res.render("login", { sessionMessages });
 }
 
 export function login(req, res, next) {
@@ -39,9 +42,10 @@ export function login(req, res, next) {
 
   if (!result.isEmpty()) {
     const { password, ...formData } = req.body;
-    return res
-      .status(400)
-      .render("login", { prevData: formData, errors: result.mapped() });
+    return res.status(400).render("login", {
+      prevData: formData,
+      errors: result.mapped(),
+    });
   }
   next();
 }

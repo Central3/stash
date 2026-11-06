@@ -1,6 +1,11 @@
 <%- include('partials/header'); %>
 <section class="form-container">
   <h1>Log In</h1>
+  <div class="session-messages">
+    <% locals.sessionMessages?.forEach(message => { %>
+    <p class="error"><%= message %></p>
+    <% }) %>
+  </div>
   <form class="form" action="/log-in" method="POST">
     <div class="field">
       <span class="error"><%= locals.errors?.username?.msg %></span>

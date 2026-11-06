@@ -12,7 +12,7 @@ passport.use(
       });
 
       if (!user) {
-        return done(null, false, { message: "Incorrect username" });
+        return done(null, false, { message: "User not found" });
       }
       const match = await bcrypt.compare(password, user.password);
       if (!match) {
