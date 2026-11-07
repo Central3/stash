@@ -275,3 +275,27 @@ dialog::backdrop {
 #delete-dialog label {
   display: block;
 }
+
+/* breadcrumb */
+ul.breadcrumb {
+  list-style: none;
+  padding: 8px 16px;
+}
+
+ul.breadcrumb li {
+  display: inline;
+}
+
+ul.breadcrumb li + li:before {
+  padding: 4px;
+  color: var(--text);
+  content: "/\00a0";
+}
+
+ul.breadcrumb li a {
+  text-decoration: none;
+}
+
+ul.breadcrumb li a:hover {
+  text-decoration: underline;
+}

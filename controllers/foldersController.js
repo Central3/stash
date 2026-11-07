@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { supabase } from "../config/supabase.js";
+import { getBreadCrumbs } from "../utils/folderHelper.js";
 
 export const createFolder = async (req, res) => {
   const folderId = req.folder?.id ?? null;
@@ -18,8 +19,13 @@ export const createFolder = async (req, res) => {
 
 export const renderFolder = async (req, res) => {
   const folder = req.folder;
+  const parentFolders = await getBreadCrumbs(folder);
 
-  res.render("folder", { folder, user: req.user });
+  res.render("folder", {
+    folder,
+    user: req.user,
+    parentFolders,
+  });
 };
 
 export const deleteFolder = async (req, res) => {

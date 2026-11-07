@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 
 import { prisma } from "../lib/prisma.js";
 import { supabase } from "../config/supabase.js";
+import { getBreadCrumbs } from "../utils/folderHelper.js";
 
 export const createFile = async (req, res) => {
   const folderId = req.folder?.id ?? null;
@@ -42,7 +43,13 @@ export const renderFile = async (req, res) => {
     timeStyle: "short",
   }).format(file.createAt);
 
-  res.render("file", { file: { ...file, formattedDate }, user: req.user });
+  const parentFolders = await getBreadCrumbs(file);
+
+  res.render("file", {
+    file: { ...file, formattedDate },
+    user: req.user,
+    parentFolders,
+  });
 };
 
 export const downloadFile = async (req, res, next) => {
