@@ -49,6 +49,20 @@ app.use("/", authRouter);
 app.use("/folders", checkAuthenticated, foldersRouter);
 app.use("/files", checkAuthenticated, filesRouter);
 
+app.use((err, req, res, next) => {
+  if (err.code === "LIMIT_FILE_SIZE") {
+    return res.status(413).send({
+      error: "File too large!",
+      message: "Maximum allowed file size is 5MB",
+    });
+  }
+
+  res.status(500).send({
+    error: "Server error",
+    message: err.message,
+  });
+});
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });

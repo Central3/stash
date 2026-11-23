@@ -17,9 +17,13 @@
         <% } %>
     </header>
     <ul class="breadcrumb">
-        <li><a href="/">Home</a></li>
-        <% locals.parentFolders?.forEach(folder => { %>
-            <li><a href="/folders/<%= folder.id %>"><%= folder.name %></a></li>
-        <% })%>
-        <li><a href="#"><%= locals.folder?.name || locals.file?.name %></a></li>
+        <% if (locals.user) { %>
+            <li>
+                <a href="/">Home</a>
+            </li>
+            <% locals.parentFolders?.forEach(folder => { %>
+                <li><a href="/folders/<%= folder.id %>"><%= folder.name %></a></li>
+            <% })%>
+            <li><a href="#"><%= locals.folder?.name || locals.file?.name %></a></li>
+        <% } %>
     </ul>

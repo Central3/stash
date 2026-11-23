@@ -74,6 +74,7 @@ h6 {
   --highlight: #3c3498;
   --border: #2d2772;
   --primary: hsl(177, 90%, 77%);
+  --danger: hsl(340, 71%, 51%);
 }
 
 a {
@@ -90,7 +91,6 @@ a {
   );
 
   border: 1px solid var(--border);
-  color: var(--text);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 1.1rem;
@@ -99,12 +99,34 @@ a {
 
 .btn:hover {
   cursor: pointer;
+}
+
+.btn-primary {
+  color: var(--text);
+}
+
+.btn-primary:hover {
   color: var(--primary);
   border: 1px solid var(--primary);
 }
 
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  border: 1px solid var(--danger);
+  background-color: var(--danger);
+}
+
+.icon-btn {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
 .error {
-  color: #db2763;
+  color: var(--danger);
 }
 
 .btn:disabled {
@@ -216,6 +238,9 @@ label {
   border-bottom: 1px solid var(--border);
   padding: 8px;
   border-radius: 4px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
 }
 
 .file-list__item:last-child {
@@ -229,11 +254,21 @@ label {
 .folder-list__item:hover,
 .file-list__item:hover {
   background-color: var(--bg-light);
+  color: var(--primary);
 }
 
 /* File Info section */
 .file-info {
   padding: 8px 16px;
+}
+
+.file-info__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.file-info__actions a {
+  text-decoration: none;
 }
 
 /* dialog styles */
@@ -298,4 +333,9 @@ ul.breadcrumb li a {
 
 ul.breadcrumb li a:hover {
   text-decoration: underline;
+}
+
+/* icons */
+.bi {
+  display: inline;
 }

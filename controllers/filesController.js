@@ -5,6 +5,10 @@ import { supabase } from "../config/supabase.js";
 import { getBreadCrumbs } from "../utils/folderHelper.js";
 
 export const createFile = async (req, res) => {
+  if (!req.file) {
+    return res.status(400).send("No file uploaded");
+  }
+
   const folderId = req.folder?.id ?? null;
   const uniqueFileName = `${crypto.randomUUID()}-${req.file.originalname}`;
   const storagePath = `files/${uniqueFileName}`;
@@ -41,7 +45,7 @@ export const renderFile = async (req, res) => {
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(file.createAt);
+  }).format(file.createdAt);
 
   const parentFolders = await getBreadCrumbs(file);
 
