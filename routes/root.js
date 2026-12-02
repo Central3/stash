@@ -12,7 +12,16 @@ router.get("/", checkAuthenticated, async (req, res) => {
   const files = await prisma.file.findMany({
     where: { folderId: null, userId: req.user.id },
   });
-  res.render("index", { user: req.user, folders, files });
+  console.log("root.js: ", req.session.error);
+  const errorMessage = req.session.error;
+  delete req.session.error;
+
+  res.render("index", {
+    user: req.user,
+    folders,
+    files,
+    errorMessage,
+  });
 });
 
 export default router;

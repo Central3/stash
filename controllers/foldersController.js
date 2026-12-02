@@ -20,11 +20,14 @@ export const createFolder = async (req, res) => {
 export const renderFolder = async (req, res) => {
   const folder = req.folder;
   const parentFolders = await getBreadCrumbs(folder);
+  const errorMessage = req.session.error;
+  delete req.session.error;
 
   res.render("folder", {
     folder,
     user: req.user,
     parentFolders,
+    errorMessage,
   });
 };
 

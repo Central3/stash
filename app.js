@@ -51,9 +51,17 @@ app.use("/files", checkAuthenticated, filesRouter);
 
 app.use((err, req, res, next) => {
   if (err.code === "LIMIT_FILE_SIZE") {
-    return res.status(413).send({
-      error: "File too large!",
-      message: "Maximum allowed file size is 5MB",
+    const backURL = req.get("Referrer") || "/";
+    req.session.error = "File size exceeded";
+
+    return req.session.save((saveErr) => {
+      if (saveErr) {
+        return res.status(500).send({
+          error: "Server Error",
+          message: saveErr.message,
+        });
+      }
+      return res.redirect(backURL);
     });
   }
 
