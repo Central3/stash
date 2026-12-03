@@ -16,7 +16,7 @@ import "./config/passport.js";
 import { checkAuthenticated } from "./middleware/authMiddleware.js";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const connectionString = `${process.env.DATABASE_URL}`;
