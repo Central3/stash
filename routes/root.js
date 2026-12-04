@@ -12,7 +12,6 @@ router.get("/", checkAuthenticated, async (req, res) => {
   const files = await prisma.file.findMany({
     where: { folderId: null, userId: req.user.id },
   });
-  console.log("root.js: ", req.session.error);
   const errorMessage = req.session.error;
   delete req.session.error;
 
