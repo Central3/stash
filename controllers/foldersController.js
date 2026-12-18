@@ -1,19 +1,32 @@
 import { prisma } from "../lib/prisma.js";
 import { supabase } from "../config/supabase.js";
 import { getBreadCrumbs } from "../utils/folderHelper.js";
+import { validationResult, matchedData } from "express-validator";
 
 export const createFolder = async (req, res) => {
   const folderId = req.folder?.id ?? null;
+  const result = validationResult(req);
+  const backURL = req.get("Referrer") || "/";
+
+  if (!result.isEmpty()) {
+    req.session.error = result.array()[0].msg;
+
+    return req.session.save((err) => {
+      if (err) return res.status(500).send(err.message);
+      res.redirect(backURL);
+    });
+  }
+
+  const data = matchedData(req);
 
   await prisma.folder.create({
     data: {
-      name: req.body.title,
+      name: data.title,
       userId: req.user.id,
       parentId: folderId,
     },
   });
 
-  const backURL = req.get("Referrer") || "/";
   res.redirect(backURL);
 };
 

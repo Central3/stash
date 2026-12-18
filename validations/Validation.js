@@ -43,3 +43,7 @@ export const validateLogin = [
   body("username").trim().notEmpty().withMessage("Username is required"),
   body("password").trim().notEmpty().withMessage("Password is required"),
 ];
+
+export const validateNewFolder = [
+  body("title").trim().notEmpty().withMessage("Folder name cannot be empty"),
+];

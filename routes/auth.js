@@ -7,10 +7,7 @@ import {
   signUp,
   login,
 } from "../controllers/authController.js";
-import {
-  validateSignup,
-  validateLogin,
-} from "../validations/userValidation.js";
+import { validateSignup, validateLogin } from "../validations/Validation.js";
 import { checkLoggedIn } from "../middleware/authMiddleware.js";
 
 const router = express.Router();

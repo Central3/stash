@@ -7,7 +7,7 @@
 
 <dialog class="modal" id="newfolder-dialog">
   <form class="modal__form" action="<%= locals.folder?.id ? `/folders/${folder.id}` : '/folders' %>" method="POST">
-    <label> Title: <input type="text" name="title" id="form_title" /> </label>
+    <label> Title: <input type="text" name="title" id="form_title" required /> </label>
     <div class="modal__actions">
       <button class="btn btn-primary" type="submit">Create Folder</button>
       <button class="btn btn-primary" type="button" data-close-modal>Cancel</button>

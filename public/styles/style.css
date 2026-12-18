@@ -254,7 +254,6 @@ label {
 .folder-list__item:hover,
 .file-list__item:hover {
   background-color: var(--bg-light);
-  color: var(--primary);
 }
 
 /* File Info section */
